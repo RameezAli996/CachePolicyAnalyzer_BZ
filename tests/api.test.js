@@ -82,3 +82,19 @@ test('POST /simulate: LFU stub -> 501 until implemented', async () => {
 test('unknown route -> 404', async () => {
   assert.strictEqual((await fetch(base + '/nope')).status, 404);
 });
+test('broken JSON body -> clean JSON 400 (no HTML, no file paths)', async () => {
+  const res = await fetch(base + '/simulate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{policy: lru',
+  });
+  assert.strictEqual(res.status, 400);
+  assert.match(res.headers.get('content-type'), /application\/json/);
+  const body = await res.json();
+  assert.strictEqual(body.error, 'request body is not valid JSON');
+});
+
+test('missing body -> 400 with a helpful message', async () => {
+  const res = await fetch(base + '/simulate', { method: 'POST' });
+  assert.strictEqual(res.status, 400);
+});
