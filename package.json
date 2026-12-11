@@ -1,0 +1,10 @@
+{
+  "name": "cache-policy-analyzer",
+  "version": "0.1.0",
+  "description": "Compare FIFO, LRU and LFU cache eviction policies",
+  "main": "src/simulator.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
