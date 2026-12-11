@@ -53,6 +53,19 @@ function createApp() {
   // Unknown routes.
   app.use((req, res) => res.status(404).json({ error: 'not found' }));
 
+  // Error handler (must be last). Turns body-parser errors such as broken
+  // JSON into a clean JSON response, instead of an HTML page with file paths.
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+      return res.status(400).json({ error: 'request body is not valid JSON' });
+    }
+    if (err.type === 'entity.too.large') {
+      return res.status(413).json({ error: 'request body is too large' });
+    }
+    return res.status(500).json({ error: 'internal server error' });
+  });
+
   return app;
 }
 
