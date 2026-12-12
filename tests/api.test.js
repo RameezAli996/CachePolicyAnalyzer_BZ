@@ -74,9 +74,12 @@ test('POST /simulate: empty keys is valid', async () => {
   assert.strictEqual(body.hitRate, 0);
 });
 
-test('POST /simulate: LFU stub -> 501 until implemented', async () => {
+test('POST /simulate: LFU', async () => {
   const res = await post('/simulate', { policy: 'lfu', capacity: 2, keys: ['A'] });
-  assert.strictEqual(res.status, 501);
+  assert.strictEqual(res.status, 200);
+  const body = await res.json();
+  assert.strictEqual(body.trace[0].hit, false);
+  assert.deepStrictEqual(body.trace[0].cache, ['A']);
 });
 
 test('unknown route -> 404', async () => {
