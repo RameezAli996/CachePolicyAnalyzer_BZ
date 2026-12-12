@@ -2,9 +2,12 @@ const express = require('express');
 const cors = require('cors');
 const { POLICIES, createPolicy } = require('./policies');
 const { simulate } = require('./simulator');
+const { WORKLOADS, generateWorkload } = require('./workloads');
+const { runBenchmark } = require('./benchmarkRunner');
 
 const MAX_KEYS = 100000;
 const MAX_CAPACITY = 100000;
+const MAX_REQUESTS = 100000;
 
 function createApp() {
   const app = express();
@@ -47,6 +50,46 @@ function createApp() {
         return res.status(501).json({ error: `${policy} is not implemented yet` });
       }
       return res.status(500).json({ error: 'simulation failed' });
+    }
+  });
+
+  // List the workload generators the benchmark can use.
+  app.get('/workloads', (req, res) => {
+    res.json({
+      workloads: WORKLOADS.map(({ id, name, description }) => ({ id, name, description })),
+    });
+  });
+
+  // Generate ONE workload and run all three policies on it.
+  // Body: { workload: "zipfian", capacity: 100, numRequests: 10000, seed: 42 }
+  app.post('/benchmark', (req, res) => {
+    const { workload, capacity, numRequests } = req.body || {};
+    const seed = req.body && req.body.seed !== undefined ? req.body.seed : 42;
+
+    if (typeof workload !== 'string' || !WORKLOADS.some((w) => w.id === workload)) {
+      return res.status(400).json({
+        error: `workload must be one of: ${WORKLOADS.map((w) => w.id).join(', ')}`,
+      });
+    }
+    if (!Number.isInteger(capacity) || capacity < 1 || capacity > MAX_CAPACITY) {
+      return res.status(400).json({ error: `capacity must be an integer between 1 and ${MAX_CAPACITY}` });
+    }
+    if (!Number.isInteger(numRequests) || numRequests < 1 || numRequests > MAX_REQUESTS) {
+      return res.status(400).json({ error: `numRequests must be an integer between 1 and ${MAX_REQUESTS}` });
+    }
+    if (!Number.isInteger(seed)) {
+      return res.status(400).json({ error: 'seed must be an integer' });
+    }
+
+    try {
+      const keys = generateWorkload(workload, { numRequests, seed });
+      const { results, best, bestPolicies } = runBenchmark(keys, capacity);
+      return res.json({ workload, capacity, numRequests, seed, results, best, bestPolicies });
+    } catch (err) {
+      if (/not implemented/i.test(err.message)) {
+        return res.status(501).json({ error: 'a policy is not implemented yet' });
+      }
+      return res.status(500).json({ error: 'benchmark failed' });
     }
   });
 
