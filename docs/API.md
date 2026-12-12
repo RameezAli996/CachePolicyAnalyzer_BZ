@@ -8,10 +8,10 @@ All requests and responses are JSON. Send `Content-Type: application/json` on PO
 | `GET /health` | Implemented | Is the server up? |
 | `GET /policies` | Implemented | List supported policies |
 | `POST /simulate` | Implemented | Run one policy over a key sequence, get a step-by-step trace |
-| `GET /workloads` | Planned | List available workload generators |
-| `POST /benchmark` | Planned | Run all policies on a generated workload, get hit rates |
+| `GET /workloads` | Implemented | List available workload generators |
+| `POST /benchmark` | Implemented | Run all policies on a generated workload, get hit rates |
 
-The UI can be built against the **planned** endpoints now. The response shapes below are the agreement; the backend will match them.
+All endpoints below are implemented. The UI can call them directly.
 
 ---
 
@@ -116,7 +116,7 @@ if (!res.ok) throw new Error(data.error);
 
 ---
 
-## GET /workloads  (planned)
+## GET /workloads
 
 Lists the workload generators the benchmark can use.
 
@@ -141,7 +141,7 @@ Lists the workload generators the benchmark can use.
 
 ---
 
-## POST /benchmark  (planned)
+## POST /benchmark
 
 Generates a workload, runs **all three policies** on the same sequence, and returns their hit rates. Using the same sequence for every policy makes the comparison fair.
 
@@ -176,11 +176,16 @@ Generates a workload, runs **all three policies** on the same sequence, and retu
     { "policy": "lru",  "hits": 5010, "misses": 4990, "hitRate": 0.501 },
     { "policy": "lfu",  "hits": 6230, "misses": 3770, "hitRate": 0.623 }
   ],
-  "best": "lfu"
+  "best": "lfu",
+  "bestPolicies": ["lfu"]
 }
 ```
 
-The numbers above are **illustrative only**, not real measurements. `results` always lists `fifo`, `lru`, `lfu` in that order, which makes it easy to draw a bar chart. `best` is the policy with the highest `hitRate`.
+The numbers above are **illustrative only**, not real measurements. `results` always lists `fifo`, `lru`, `lfu` in that order, which makes it easy to draw a bar chart.
+
+`best` is the first policy with the highest `hitRate`. When policies tie (for example FIFO and LRU when the cache is larger than the working set), `bestPolicies` lists **all** of them, so the UI can show a tie instead of an arbitrary winner.
+
+Validation: `workload` must be an id from `GET /workloads`; `capacity` and `numRequests` must be integers from 1 to 100000; `seed` must be an integer. Anything else returns `400`.
 
 ---
 
@@ -188,5 +193,5 @@ The numbers above are **illustrative only**, not real measurements. `results` al
 
 - Show `hitRate` as a percentage: `(hitRate * 100).toFixed(1) + '%'`.
 - Always check `res.ok` and show `data.error` to the user when it is `false`.
-- While the real `/benchmark` is not ready, use the example response above as mock data so UI work is not blocked.
-- Until LFU is merged, `/simulate` with `"policy": "lfu"` returns `501`. Handle this case in the UI.
+- Use `bestPolicies` (not just `best`) when highlighting the winner, so ties are shown honestly.
+- Handle `400` and `501` responses by showing `data.error`.
