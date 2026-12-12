@@ -137,3 +137,53 @@ test('Zipfian: rejects invalid universe and s values', () => {
     /positive number/
   );
 });
+
+
+// Check that recency workload produces repeated requests
+// within its moving window of recent requests.
+test('Recency: produces repeated requests within the recent window', () => {
+  const keys = generateWorkload('recency', {
+    numRequests: 1000,
+    seed: 42,
+  });
+
+  let repeats = 0;
+
+  for (let i = 1; i < keys.length; i++) {
+    const start = Math.max(0, i - 30);
+    const recentKeys = keys.slice(start, i);
+
+    if (recentKeys.includes(keys[i])) {
+      repeats++;
+    }
+  }
+
+  assert.ok(repeats > 500);
+});
+
+// Check that the top 10% of Zipfian key ranks
+// receive more than 50% of all requests.
+test('Zipfian: top 10% of keys receive more than 50% of requests', () => {
+  const universe = 1000;
+  const numRequests = 10000;
+
+  const keys = generateWorkload('zipfian', {
+    numRequests,
+    universe,
+    s: 1.1,
+    seed: 42,
+  });
+
+  const topKeyCount = universe / 10;
+  const topKeys = new Set(
+    Array.from({ length: topKeyCount }, (_, i) => `k${i}`)
+  );
+
+  const topRequests = keys.filter((key) => topKeys.has(key)).length;
+  const topShare = topRequests / numRequests;
+
+  assert.ok(
+    topShare > 0.5,
+    `Expected top 10% of keys to receive more than 50% of requests, got ${(topShare * 100).toFixed(2)}%`
+  );
+});
