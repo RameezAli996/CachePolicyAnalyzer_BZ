@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { generateWorkload } = require('../src/workloads');
 const { runBenchmark } = require('../src/benchmarkRunner');
 const LRUCache = require('../src/policies/LRUCache');
@@ -132,6 +133,9 @@ function buildMarkdown(hitRows, speedRows, distinct) {
   lines.push('# Benchmark results', '');
   lines.push(`- Date: ${new Date().toISOString()}`);
   lines.push(`- Node: ${process.version}`);
+  lines.push(`- CPU: ${os.cpus()[0].model.trim()} (${os.cpus().length} logical cores)`);
+  lines.push(`- RAM: ${(os.totalmem() / 1024 ** 3).toFixed(1)} GB`);
+  lines.push(`- OS: ${os.version()} (${os.release()}, ${os.arch()})`);
   lines.push(`- Seed: ${SEED}, requests per run: ${NUM_REQUESTS.toLocaleString('en-US')}`);
   lines.push(`- Timing: median of ${RUNS} runs after a warm-up run`, '');
 
@@ -146,7 +150,7 @@ function buildMarkdown(hitRows, speedRows, distinct) {
   lines.push('', 'pp = percentage points. Positive gap means LRU is ahead, negative means LFU is ahead.', '');
 
   lines.push(
-        `## Speed: optimized O(1) vs naive O(n) (Zipfian s=${SPEED_S}, ${distinct.toLocaleString('en-US')} distinct keys actually requested)`,
+    `## Speed: optimized O(1) vs naive O(n) (Zipfian s=${SPEED_S}, ${distinct.toLocaleString('en-US')} distinct keys actually requested)`,
     ''
   );
   lines.push('| Policy | Capacity | Evictions | Optimized (ms) | Naive (ms) | Optimized req/s | Naive req/s | Speedup |');
@@ -156,6 +160,10 @@ function buildMarkdown(hitRows, speedRows, distinct) {
       `| ${r.policy} | ${r.capacity} | ${r.evictions.toLocaleString('en-US')} | ${fmt(r.fastMs, 1)} | ${fmt(r.naiveMs, 1)} | ${rps(r.fastRps)} | ${rps(r.naiveRps)} | ${fmt(r.speedup, 1)}x |`
     );
   }
+  lines.push(
+    '',
+    `Verified: optimized and naive versions gave identical hit and eviction counts in all ${speedRows.length} speed comparisons (per-request equivalence is tested in tests/naive.test.js).`
+  );
   lines.push('', 'Timings depend on the machine they were run on.', '');
   return lines.join('\n');
 }
@@ -165,6 +173,9 @@ function main() {
   const hitRows = hitRateSection();
   console.log('Part 2: speed (naive versions are slow on purpose, please wait)');
   const speed = speedSection();
+  console.log(
+    `Verified: optimized and naive versions gave identical hit and eviction counts in all ${speed.rows.length} comparisons.`
+  );
 
   const markdown = buildMarkdown(hitRows, speed.rows, speed.distinct);
   console.log('\n' + markdown);
