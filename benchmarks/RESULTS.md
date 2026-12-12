@@ -1,7 +1,10 @@
 # Benchmark results
 
-- Date: 2026-12-12T11:37:44.211Z
+- Date: 2026-12-12T13:04:15.240Z
 - Node: v24.20.0
+- CPU: 12th Gen Intel(R) Core(TM) i5-1235U (12 logical cores)
+- RAM: 15.7 GB
+- OS: Windows 11 Home (10.0.26200, x64)
 - Seed: 42, requests per run: 100,000
 - Timing: median of 5 runs after a warm-up run
 
@@ -18,11 +21,13 @@ pp = percentage points. Positive gap means LRU is ahead, negative means LFU is a
 
 | Policy | Capacity | Evictions | Optimized (ms) | Naive (ms) | Optimized req/s | Naive req/s | Speedup |
 |---|---|---|---|---|---|---|---|
-| LRU | 100 | 99,333 | 12.8 | 45.8 | 7,791,075 | 2,183,544 | 3.6x |
-| LFU | 100 | 97,911 | 30.4 | 120.5 | 3,290,177 | 830,085 | 4.0x |
-| LRU | 1000 | 94,301 | 16.5 | 298.3 | 6,046,461 | 335,226 | 18.0x |
-| LFU | 1000 | 90,839 | 16.8 | 1089.9 | 5,941,276 | 91,751 | 64.8x |
-| LRU | 10000 | 60,244 | 18.0 | 6501.5 | 5,566,720 | 15,381 | 361.9x |
-| LFU | 10000 | 57,395 | 24.5 | 8724.6 | 4,076,325 | 11,462 | 355.6x |
+| LRU | 100 | 99,333 | 14.7 | 52.8 | 6,800,454 | 1,893,699 | 3.6x |
+| LFU | 100 | 97,911 | 30.8 | 137.0 | 3,246,585 | 729,702 | 4.4x |
+| LRU | 1000 | 94,301 | 17.7 | 297.8 | 5,660,110 | 335,753 | 16.9x |
+| LFU | 1000 | 90,839 | 21.5 | 1148.9 | 4,651,942 | 87,041 | 53.4x |
+| LRU | 10000 | 60,244 | 18.6 | 6430.7 | 5,387,641 | 15,550 | 346.5x |
+| LFU | 10000 | 57,395 | 55.5 | 17910.7 | 1,803,222 | 5,583 | 323.0x |
+
+Verified: optimized and naive versions gave identical hit and eviction counts in all 6 speed comparisons (per-request equivalence is tested in tests/naive.test.js).
 
 Timings depend on the machine they were run on.
