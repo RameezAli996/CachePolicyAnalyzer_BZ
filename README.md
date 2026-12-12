@@ -113,21 +113,24 @@ All numbers come from `benchmarks/run.js` (seed 42, 100,000 requests per run). F
 
 ### 4.2 Speed: O(1) implementations vs naive O(n)
 
-The naive versions scan every cached key to find the victim. They exist only for benchmarking, and the script checks that they produce **identical hits and evictions** to the optimized versions.
-Workload for this table: Zipfian with exponent 0.5 over many keys (39,086 distinct keys requested), chosen because it forces many evictions. Timing is the median of 5 runs after a warm-up.
+The naive versions scan every cached key to find the victim. They exist only for benchmarking. The script verifies that the optimized and naive versions produce **identical hit and eviction counts** in all 6 speed comparisons, and `tests/naive.test.js` checks per-request equivalence.
+
+Workload for this table: Zipfian with exponent 0.5 over many keys (39,086 distinct keys requested), chosen because it forces many evictions. Timing is the median of 5 runs after a warm-up run.
 
 | Policy | Capacity | Optimized | Naive | Speedup |
 | --- | --- | --- | --- | --- |
-| LRU | 100 | 6.1 ms | 35.1 ms | 5.7x |
-| LFU | 100 | 18.9 ms | 85.9 ms | 4.5x |
-| LRU | 1,000 | 6.3 ms | 125.7 ms | 20.0x |
-| LFU | 1,000 | 8.9 ms | 558.5 ms | 62.5x |
-| LRU | 10,000 | 7.9 ms | 3,071.5 ms | **390.8x** |
-| LFU | 10,000 | 9.9 ms | 4,387.6 ms | **444.7x** |
+| LRU | 100 | 14.7 ms | 52.8 ms | 3.6x |
+| LFU | 100 | 30.8 ms | 137.0 ms | 4.4x |
+| LRU | 1,000 | 17.7 ms | 297.8 ms | 16.9x |
+| LFU | 1,000 | 21.5 ms | 1,148.9 ms | 53.4x |
+| LRU | 10,000 | 18.6 ms | 6,430.7 ms | **346.5x** |
+| LFU | 10,000 | 55.5 ms | 17,910.7 ms | **323.0x** |
 
-The naive cost grows with capacity (O(n) per eviction) while the optimized cost stays flat, so the speedup widens as the cache grows.
+The naive cost grows with capacity (O(n) per eviction) while the optimized cost stays low, so the speedup widens as the cache grows: roughly 4x at capacity 100 and more than 300x at capacity 10,000.
 
-> `TODO: replace this table with the numbers in benchmarks/RESULTS.md if they differ, and state the machine used (CPU, RAM, OS, Node version). Timings depend on the machine; hit rates do not.`
+**Machine:** Intel Core i5-1235U (12 logical cores), 15.7 GB RAM, Windows 11 Home, Node v24.20.0. Timings depend on the machine and vary a little between runs, so compare the ratios, not the absolute milliseconds. Hit rates do not depend on the machine.
+
+---
 
 ## 5. Trade-offs and findings
 
@@ -258,8 +261,8 @@ Tests use Node's built-in runner (`node:test`). They cover:
 
 | Member | Role |
 | --- | --- |
-| Md Rameez Ali | Project skeleton, FIFO, LRU, simulator, Express API, deployment |
-| Mohammed Abdul Fahad | LFU, naive versions, tests, benchmark |
-| P Mohana Chaitanya Teja | Workloads, React UI, documentation, demo |
+| Member 1 (`TODO: name`) | Project skeleton, FIFO, LRU, simulator, Express API, deployment |
+| Member 2 (`TODO: name`) | LFU, naive versions, tests, benchmark |
+| Member 3 (`TODO: name`) | Workloads, React UI, documentation, demo |
 
 Every member can explain every part of the code. Commit history shows work from all three members.
