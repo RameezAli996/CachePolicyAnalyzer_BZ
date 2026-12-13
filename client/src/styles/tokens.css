@@ -1,0 +1,40 @@
+:root {
+  /* Core surfaces (Linear/Vercel-inspired dark palette) */
+  --bg: #090b10;
+  --surface: #111722;
+  --surface-2: #182231;
+  --surface-hover: #1e2a3d;
+
+  /* Borders (subtle hairlines vs 3:1+ interactive control borders) */
+  --border: #253145;
+  --border-control: #5a6e8c;
+  --border-hover: #7188ab;
+
+  /* Typography */
+  --text: #e6edf3;
+  --text-muted: #9aa6b8;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Accents & focus */
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-2: #38bdf8;
+  --accent-ink: #090b10;
+  --focus-ring: #38bdf8;
+
+  /* Status tokens */
+  --hit: #3fb950;
+  --hit-bg: rgba(63, 185, 80, 0.12);
+  --miss: #f87171;
+  --miss-bg: rgba(248, 113, 113, 0.12);
+  --warn: #e3b341;
+  --warn-bg: rgba(227, 179, 65, 0.14);
+
+  /* Mandatory fixed policy colours */
+  --policy-fifo: #94a3b8;
+  --policy-lru: #4f9cf9;
+  --policy-lfu: #a78bfa;
+
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

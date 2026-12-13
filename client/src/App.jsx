@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import SimulatorPage from './pages/SimulatorPage';
 import ServerStatus from './components/ServerStatus';
 import BenchmarkPage from './pages/BenchmarkPage';
@@ -10,6 +10,27 @@ const TABS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState('simulator');
+  const tabRefs = useRef({});
+
+  function handleTabKeyDown(event, index) {
+    let nextIndex = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % TABS.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + TABS.length) % TABS.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = TABS.length - 1;
+    }
+
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    const nextTab = TABS[nextIndex];
+    setActiveTab(nextTab.id);
+    tabRefs.current[nextTab.id]?.focus();
+  }
 
   return (
     <div className="app">
@@ -24,24 +45,45 @@ function App() {
       </header>
 
       <nav className="tabs" role="tablist" aria-label="Pages">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            className={activeTab === tab.id ? 'tab active' : 'tab'}
-            onClick={() => setActiveTab(tab.id)}
-          >
-            {tab.label}
-          </button>
-        ))}
+        {TABS.map((tab, index) => {
+          const isSelected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              ref={(el) => {
+                tabRefs.current[tab.id] = el;
+              }}
+              id={`tab-${tab.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              aria-controls={`panel-${tab.id}`}
+              tabIndex={isSelected ? 0 : -1}
+              className={isSelected ? 'tab active' : 'tab'}
+              onClick={() => setActiveTab(tab.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </nav>
 
       <main className="panel">
-        <div hidden={activeTab !== 'simulator'}>
-          <SimulatorPage />
+        <div
+          id="panel-simulator"
+          role="tabpanel"
+          aria-labelledby="tab-simulator"
+          hidden={activeTab !== 'simulator'}
+        >
+          <SimulatorPage isActive={activeTab === 'simulator'} />
         </div>
-        <div hidden={activeTab !== 'benchmark'}>
+        <div
+          id="panel-benchmark"
+          role="tabpanel"
+          aria-labelledby="tab-benchmark"
+          hidden={activeTab !== 'benchmark'}
+        >
           <BenchmarkPage />
         </div>
       </main>

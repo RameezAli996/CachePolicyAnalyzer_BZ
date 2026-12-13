@@ -407,12 +407,20 @@ function BenchmarkPage() {
 
   {run.result.results.map((r) => {
     const isWinner = run.result.bestPolicies.includes(r.policy);
+    const tied = run.result.bestPolicies.length > 1;
 
     return (
       <div className="chart-row" key={r.policy}>
         <div className="chart-label">
-          <strong>{policyLabel(r.policy)}</strong>
-          <span>{formatPercent(r.hitRate)}</span>
+          <span className="chart-label-name">
+            <strong>{policyLabel(r.policy)}</strong>
+            {isWinner && (
+              <span className="chart-winner-badge">
+                {tied ? 'Tied' : 'Best'}
+              </span>
+            )}
+          </span>
+          <span className="chart-label-value">{formatPercent(r.hitRate)}</span>
         </div>
 
         <div
@@ -453,9 +461,11 @@ function BenchmarkPage() {
                 const isWinner = run.result.bestPolicies.includes(r.policy);
                 const tied = run.result.bestPolicies.length > 1;
                 return (
-                  <tr key={r.policy}>
+                  <tr key={r.policy} data-policy={r.policy}>
                     <th scope="row">
-                      {isWinner ? <mark>{policyLabel(r.policy)}</mark> : policyLabel(r.policy)}
+                      <span className="policy-cell">
+                        {isWinner ? <mark>{policyLabel(r.policy)}</mark> : policyLabel(r.policy)}
+                      </span>
                     </th>
                     <td>{formatCount(r.hits)}</td>
                     <td>{formatCount(r.misses)}</td>
