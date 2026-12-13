@@ -1,0 +1,169 @@
+/* ---------- Playback controls ---------- */
+.playback-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.playback-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.playback-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.playback-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-control);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.playback-state--playing {
+  color: var(--hit);
+  border-color: var(--hit);
+  background: var(--hit-bg);
+}
+
+.playback-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.speed-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.speed-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.speed-btn {
+  padding: 4px 9px;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-control);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.speed-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+}
+
+.speed-btn:active:not(:disabled) {
+  background: var(--surface);
+  transform: translateY(1px);
+}
+
+.speed-btn--active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.speed-btn--active:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+  border-color: var(--accent-hover);
+}
+
+.speed-btn--active:active:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.speed-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.speed-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-btn {
+    transition: none;
+  }
+
+  .speed-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .playback-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .playback-buttons {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .playback-buttons .btn-small {
+    flex: 1 1 auto;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+
+  .playback-meta {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px 8px;
+  }
+
+  .playback-state {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+
+  .speed-label {
+    font-size: 0.75rem;
+    margin-right: 2px;
+  }
+
+  .speed-btn {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+}
