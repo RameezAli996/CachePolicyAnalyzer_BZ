@@ -261,8 +261,8 @@ Tests use Node's built-in runner (`node:test`). They cover:
 
 | Member | Role |
 | --- | --- |
-| Member 1 (`TODO: name`) | Project skeleton, FIFO, LRU, simulator, Express API, deployment |
-| Member 2 (`TODO: name`) | LFU, naive versions, tests, benchmark |
-| Member 3 (`TODO: name`) | Workloads, React UI, documentation, demo |
+| Md Rameez Ali | Project skeleton, FIFO, LRU, simulator, Express API, deployment |
+| Mohammed Abdul Fahad | LFU, naive versions, tests, benchmark |
+| P Mohana Chaitanya Teja | Workloads, React UI, documentation, demo |
 
 Every member can explain every part of the code. Commit history shows work from all three members.
