@@ -708,10 +708,13 @@ The frontend communicates with the deployed backend through the configured API U
 
 ### Interactive Cache Simulator
 <img width="1125" height="810" alt="image" src="https://github.com/user-attachments/assets/79e69b0a-c7ac-451c-87a8-24e56d85aa76" />
+
 ### Step-by-Step Cache Visualization
 <img width="562" height="672" alt="image" src="https://github.com/user-attachments/assets/27a8bc85-3ff9-467d-804c-e04ba65be8f0" />
+
 ### Benchmark Configuration
 <img width="943" height="690" alt="image" src="https://github.com/user-attachments/assets/bdcf88b8-b2c6-4f7b-a9e4-1c4d4f2fd6a7" />
+
 ### Benchmark Results
 <img width="797" height="703" alt="image" src="https://github.com/user-attachments/assets/01e49d84-31b4-49e9-a54f-98c60aaa071b" />
 
