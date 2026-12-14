@@ -719,35 +719,6 @@ The frontend communicates with the deployed backend through the configured API U
 <img width="797" height="703" alt="image" src="https://github.com/user-attachments/assets/01e49d84-31b4-49e9-a54f-98c60aaa071b" />
 
 
-
-### Simulator Page
-
-Add the simulator screenshot at:
-
-```text
-docs/screenshots/simulator.png
-```
-
-Once the image is added, display it using:
-
-```markdown
-![CachePolicyAnalyzer Simulator](docs/screenshots/simulator.png)
-```
-
-### Benchmark Page
-
-Add the benchmark screenshot at:
-
-```text
-docs/screenshots/benchmark.png
-```
-
-Once the image is added, display it using:
-
-```markdown
-![CachePolicyAnalyzer Benchmark](docs/screenshots/benchmark.png)
-```
-
 ---
 
 ## 14. Limitations and Future Improvements
